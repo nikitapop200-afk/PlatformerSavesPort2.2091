@@ -33,10 +33,10 @@ jobs:
 
     name: ${{ matrix.config.name }}
     runs-on: ${{ matrix.config.os }}
-
+    
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+     - name: Checkout
+       uses: actions/checkout@v4
 
       - name: Download PersistenceAPI
         run: |
