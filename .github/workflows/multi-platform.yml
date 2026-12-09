@@ -37,19 +37,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-            - name: Download PersistenceAPI
+      - name: Download PersistenceAPI
         run: |
           mkdir -p build/geode-deps
-          curl -L -o persistenceapi.geode \
-            https://github.com/0x5abe/PersistenceAPI/releases/latest/download/sabe.persistenceapi.geode
+          curl -L -o persistenceapi.geode https://github.com/0x5abe/PersistenceAPI/releases/latest/download/sabe.persistenceapi.geode
 
-            - name: Extract in geode-deps
+      - name: Extract in geode-deps
         shell: bash
         run: |
           mkdir -p build/geode-deps/sabe.persistenceapi
           7z x 'persistenceapi.geode' -o./build/geode-deps/sabe.persistenceapi
           echo '{ "required": true }' > build/geode-deps/sabe.persistenceapi/geode-dep-options.json
+
 
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
