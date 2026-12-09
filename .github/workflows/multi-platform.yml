@@ -68,6 +68,8 @@ jobs:
           grep -rn 'm_unk78\|m_unk7c\|m_unk80\|m_unk11e8' build/geode-deps/sabe.persistenceapi || echo 'NO m_unk78/7c/80/11e8 in PA headers'
           echo "=== geode.json ==="
           cat build/geode-deps/sabe.persistenceapi/geode.json || true
+          echo "=== CheckpointObject in bindings ==="
+          grep -rn -A 40 'class CheckpointObject' build/bindings/Geode/binding/CheckpointObject.hpp || true
 
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
