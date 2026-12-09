@@ -47,11 +47,11 @@ inline void operator>>(Stream& i_stream, PSCheckpointObject& o_value) {
         CC_SAFE_RETAIN(o_value.m_player2Checkpoint);
         reinterpret_cast<PAPlayerCheckpoint*>(o_value.m_player2Checkpoint)->load(i_stream);
     }
-    i_stream >> o_value.m_unke78;
+    i_stream >> o_value.m_fields->m_unke78;
     SEPARATOR_I
-    i_stream >> o_value.m_unke7c;
+    i_stream >> o_value.m_fields->m_unke7c;
     SEPARATOR_I
-    i_stream >> o_value.m_unke80;
+    i_stream >> o_value.m_fields->m_unke80;
     SEPARATOR_I
     if (i_stream.getPAVersion() > 1) {
         i_stream >> o_value.m_ground2Invisible;
@@ -83,7 +83,7 @@ inline void operator>>(Stream& i_stream, PSCheckpointObject& o_value) {
         static_cast<PACCArray*>(o_value.m_gradientTriggerObjectArray)->load<GradientTriggerObject>(i_stream);
         ARR_SEPARATOR_I
     }
-    i_stream >> o_value.m_unk11e8;
+    i_stream >> o_value.m_fields->m_unk11e8;
     UMAP_SEPARATOR_I
     i_stream >> o_value.m_sequenceTriggerStateUnorderedMap;
     UMAP_SEPARATOR_I
@@ -123,11 +123,11 @@ inline void operator<<(Stream& o_stream, PSCheckpointObject& i_value) {
     if (l_hasPlayer2) {
         reinterpret_cast<PAPlayerCheckpoint*>(i_value.m_player2Checkpoint)->save(o_stream);
     }
-    o_stream << i_value.m_unke78;
+    o_stream << i_value.m_fields->m_unke78;
     SEPARATOR_O
-    o_stream << i_value.m_unke7c;
+    o_stream << i_value.m_fields->m_unke7c;
     SEPARATOR_O
-    o_stream << i_value.m_unke80;
+    o_stream << i_value.m_fields->m_unke80;
     SEPARATOR_O
     o_stream << i_value.m_ground2Invisible;
     SEPARATOR_O
@@ -156,7 +156,7 @@ inline void operator<<(Stream& o_stream, PSCheckpointObject& i_value) {
         static_cast<PACCArray*>(i_value.m_gradientTriggerObjectArray)->save<GradientTriggerObject>(o_stream);
         ARR_SEPARATOR_O
     }
-    o_stream << i_value.m_unk11e8;
+    o_stream << i_value.m_fields->m_unk11e8;
     UMAP_SEPARATOR_O
     o_stream << i_value.m_sequenceTriggerStateUnorderedMap;
     UMAP_SEPARATOR_O
@@ -199,9 +199,9 @@ void PSCheckpointObject::describe() {
     if (m_player2Checkpoint) {
         reinterpret_cast<PAPlayerCheckpoint*>(m_player2Checkpoint)->describe();
     }
-    log::info("[PSCheckpointObject - describe] m_unke78: {}", m_unke78);
-    log::info("[PSCheckpointObject - describe] m_unke7c: {}", m_unke7c);
-    log::info("[PSCheckpointObject - describe] m_unke80: {}", m_unke80);
+    log::info("[PSCheckpointObject - describe] m_fields->m_unke78: {}", m_unke78);
+    log::info("[PSCheckpointObject - describe] m_fields->m_unke7c: {}", m_unke7c);
+    log::info("[PSCheckpointObject - describe] m_fields->m_unke80: {}", m_unke80);
     log::info("[PSCheckpointObject - describe] m_ground2Invisible: {}", m_ground2Invisible);
     log::info("[PSCheckpointObject - describe] m_streakBlend: {}", m_streakBlend);
     log::info("[PSCheckpointObject - describe] m_uniqueID: {}", m_uniqueID);
