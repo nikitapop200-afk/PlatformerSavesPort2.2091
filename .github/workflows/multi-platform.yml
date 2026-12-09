@@ -79,10 +79,3 @@ jobs:
         with:
           name: Build Output
           path: ${{ steps.build.outputs.build-output }}
-
-      - name: Patch for Geode v6
-        shell: bash
-        run: |
-          find build/geode-deps/sabe.persistenceapi/include src -type f \( -name '*.hpp' -o -name '*.h' -o -name '*.cpp' \) \
-            -exec sed -i 's/\bgd::/std::/g' {} +
-            
