@@ -99,7 +99,7 @@ public:
         geode::Ref<cocos2d::CCSprite> m_savingSuccessSprite = nullptr;
         geode::Ref<cocos2d::CCArray> m_normalModeCheckpoints = nullptr;
         std::vector<CheckpointGameObjectReference> m_activatedCheckpoints;
-        gd::unordered_set<int> m_loadedPersistentTimerItemSet;
+        std::unordered_set<int> m_loadedPersistentTimerItemSet;
     };
 
     // overrides
