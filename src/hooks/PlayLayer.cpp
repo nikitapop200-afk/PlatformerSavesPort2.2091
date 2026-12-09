@@ -275,21 +275,22 @@ void PSPlayLayer::setupKeybinds() {
         this->addEventListener(
     "platformer-saves/save-game",
     KeybindSettingPressedEventV3(Mod::get(), "save-game-keybind"),
+    this->addEventListener(
+    "platformer-saves/save-game",
+    KeybindSettingPressedEventV3(Mod::get(), "save-game-keybind"),
     [this](Keybind const&, bool down, bool repeat, double) {
-        if (!down || repeat) return ListenerResult::Propagate;
-        if (canSave() && startSaveGame()) {
-            auto l_pauseLayer = static_cast<PSPauseLayer*>(CCScene::get()->getChildByID("PauseLayer"));
-            if (l_pauseLayer) {
-                if (auto sprite = l_pauseLayer->m_fields->m_saveCheckpointsSprite) {
-                    sprite->setColor({127,127,127});
-                    if (sprite->getChildren()->count() > 0)
-                        static_cast<CCSprite*>(sprite->getChildren()->objectAtIndex(0))->setColor({127,127,127});
-                }
-                if (auto btn = l_pauseLayer->m_fields->m_saveCheckpointsButton) {
-                    btn->m_bEnabled = false;
+[this](keybinds::InvokeBindEvent* event) {
+            if (event->isDown() && canSave() && startSaveGame()) {
+                PSPauseLayer* l_pauseLayer = static_cast<PSPauseLayer*>(CCScene::get()->getChildByID("PauseLayer"));
+                if (l_pauseLayer) {
+                    if (l_pauseLayer->m_fields->m_saveCheckpointsSprite != nullptr) l_pauseLayer->m_fields->m_saveCheckpointsSprite->setColor({127,127,127});
+                    if (l_pauseLayer->m_fields->m_saveCheckpointsSprite != nullptr && l_pauseLayer->m_fields->m_saveCheckpointsSprite->getChildren()->count() > 0) static_cast<CCSprite*>(l_pauseLayer->m_fields->m_saveCheckpointsSprite->getChildren()->objectAtIndex(0))->setColor({127,127,127});
+                    if (l_pauseLayer->m_fields->m_saveCheckpointsButton != nullptr) l_pauseLayer->m_fields->m_saveCheckpointsButton->m_bEnabled = false;
                 }
             }
-        }
+            return ListenerResult::Propagate;
+        },
+        "save-game"_spr
         return ListenerResult::Propagate;
     }
 );
