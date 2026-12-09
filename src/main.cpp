@@ -1,7 +1,5 @@
 #if !defined(GEODE_IS_IOS)
 #include <Geode/Geode.hpp>
-#include <geode.custom-keybinds/include/Keybinds.hpp>
-#include <sabe.persistenceapi/include/PersistenceAPI.hpp>
 
 using namespace geode::prelude;
 using namespace persistenceAPI;
@@ -19,7 +17,6 @@ void setupKeybinds() {
         "save-game"_spr,
         "Save game",
         "Hotkey for quick saving",
-        { Keybind::create(KEY_K, Modifier::None) },
         Category::PLAY,
     });
 }
