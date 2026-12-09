@@ -16,7 +16,7 @@ void PSFMODAudioEngine::fadeOutMusic(float i_time, int i_channel) {
     FMODAudioEngine::fadeOutMusic(i_time, i_channel);
 }
 
-void PSFMODAudioEngine::loadMusic(gd::string i_path, float i_speed, float i_p2, float i_volume, bool i_shouldLoop, int i_p5, int i_p6, bool i_p7) {
+void PSFMODAudioEngine::loadMusic(std::string i_path, float i_speed, float i_p2, float i_volume, bool i_shouldLoop, int i_p5, int i_p6, bool i_p7) {
     if (m_fields->m_disableLoadMusic) {
         return;
     }
@@ -24,7 +24,7 @@ void PSFMODAudioEngine::loadMusic(gd::string i_path, float i_speed, float i_p2, 
 }
 
 // DEBUG STUFF
-// void PSFMODAudioEngine::queueStartMusic(gd::string audioFilename, float i_p2, float i_p3, float i_p4, bool i_p5, int ms, int i_p6, int i_p7, int i_p8, int i_p9, bool i_p10, int i_p11, bool i_p12, bool i_p13) {
+// void PSFMODAudioEngine::queueStartMusic(std::string audioFilename, float i_p2, float i_p3, float i_p4, bool i_p5, int ms, int i_p6, int i_p7, int i_p8, int i_p9, bool i_p10, int i_p11, bool i_p12, bool i_p13) {
 //  PSPlayLayer* l_playLayer = static_cast<PSPlayLayer*>(PlayLayer::get());
 //  l_playLayer->m_tryPlaceCheckpoint = true;
 //  log::info("Run QueueStartMusic");
