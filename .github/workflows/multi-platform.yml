@@ -38,28 +38,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: List PersistenceAPI workflows
-        id: list-workflows
-        shell: bash
+            - name: Download PersistenceAPI
         run: |
-          {
-            echo "workflows<<EOF"
-            curl -L --header 'authorization: Bearer ${{ secrets.GITHUB_TOKEN }}' -H 'Accept: application/vnd.github+json; charset=utf-8' 'https://api.github.com/repos/0x5abe/PersistenceAPI/actions/runs?per_page=1&status=success'
-            echo "EOF"
-          } >> "$GITHUB_OUTPUT"
-  
-      - name: Fetch PersistenceAPI
-        uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          repository: 0x5abe/PersistenceAPI
-          run-id: ${{ fromJSON(steps.list-workflows.outputs.workflows).workflow_runs[0].id }}
+          mkdir -p build/geode-deps
+          curl -L -o persistenceapi.geode \
+            https://github.com/0x5abe/PersistenceAPI/releases/latest/download/sabe.persistenceapi.geode
 
-      - name: Extract in geode-deps
+            - name: Extract in geode-deps
         shell: bash
         run: |
           mkdir -p build/geode-deps/sabe.persistenceapi
-          7z x './Build Output/sabe.persistenceapi.geode' '-o./build/geode-deps/sabe.persistenceapi'
+          7z x 'persistenceapi.geode' -o./build/geode-deps/sabe.persistenceapi
           echo '{ "required": true }' > build/geode-deps/sabe.persistenceapi/geode-dep-options.json
 
       - name: Build the mod
