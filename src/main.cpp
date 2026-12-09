@@ -11,13 +11,6 @@ $on_mod(Loaded) {
 }
 
 void setupKeybinds() {
-    using namespace keybinds;
 
-    BindManager::get()->registerBindable({
-        "save-game"_spr,
-        "Save game",
-        "Hotkey for quick saving",
-        Category::PLAY,
-    });
 }
 #endif
