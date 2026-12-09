@@ -45,8 +45,7 @@
 		"save-game-keybind": {
             "type": "keybind",
             "name": "Save Game",
-            "default": "N",
-            "category": "gameplay"
+            "default": "N"
 		},
 		"auto-save": {
 			"default": true,
