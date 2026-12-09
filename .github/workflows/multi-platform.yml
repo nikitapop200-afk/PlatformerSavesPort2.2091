@@ -48,12 +48,24 @@ jobs:
           mkdir -p build/geode-deps/sabe.persistenceapi
           7z x 'persistenceapi.geode' -o./build/geode-deps/sabe.persistenceapi
           echo '{ "required": true }' > build/geode-deps/sabe.persistenceapi/geode-dep-options.json
+   
       - name: Patch PersistenceAPI headers for Geode v6
         shell: bash
         run: |
           find build/geode-deps/sabe.persistenceapi/include -type f \( -name '*.hpp' -o -name '*.h' \) \
             -exec sed -i 's/\bgd::/std::/g' {} +
-
+      - name: Inspect PersistenceAPI headers
+        shell: bash
+        run: |
+          echo "=== Checkpoint-related files ==="
+          find build/geode-deps/sabe.persistenceapi -iname '*checkpoint*'
+          echo "=== PSCheckpointObject definition ==="
+          grep -rn -A 50 'class PSCheckpointObject\|struct PSCheckpointObject' build/geode-deps/sabe.persistenceapi | head -120
+          echo "=== m_unk fields in PA headers ==="
+          grep -rn 'm_unk78\|m_unk7c\|m_unk80\|m_unk11e8' build/geode-deps/sabe.persistenceapi || echo 'NO m_unk78/7c/80/11e8 in PA headers'
+          echo "=== geode.json (PA version) ==="
+          cat build/geode-deps/sabe.persistenceapi/geode.json
+          
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
         with:
