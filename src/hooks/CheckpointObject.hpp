@@ -10,16 +10,15 @@ protected:
 
 public:
     struct Fields {
-    int m_unk78 = 0;
-    int m_unk7c = 0;
-    float m_unk80 = 0.0f;
-    bool m_unk11e8 = false;
-};
-
         bool m_wasLoaded = false;
         cocos2d::CCPoint m_position;
         double m_timePlayed;
         long long m_timestamp;
+
+        int m_unk78 = 0;
+        int m_unk7c = 0;
+        float m_unk80 = 0.0f;
+        bool m_unk11e8 = false;
     };
 
     void load(persistenceAPI::Stream& i_stream);
