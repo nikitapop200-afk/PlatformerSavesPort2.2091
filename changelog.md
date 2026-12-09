@@ -1,3 +1,7 @@
+## v1.1.2
+
+* Port to 2.2091
+
 ## v1.1.1
 
 * Fixed a bug that caused incorrect song to play when loading a save
