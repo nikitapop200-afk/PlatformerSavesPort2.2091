@@ -48,7 +48,11 @@ jobs:
           mkdir -p build/geode-deps/sabe.persistenceapi
           7z x 'persistenceapi.geode' -o./build/geode-deps/sabe.persistenceapi
           echo '{ "required": true }' > build/geode-deps/sabe.persistenceapi/geode-dep-options.json
-
+      - name: Patch PersistenceAPI headers for Geode v6
+        shell: bash
+        run: |
+          find build/geode-deps/sabe.persistenceapi/include -type f \( -name '*.hpp' -o -name '*.h' \) \
+            -exec sed -i 's/\bgd::/std::/g' {} +
 
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
