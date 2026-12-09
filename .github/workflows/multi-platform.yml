@@ -33,9 +33,10 @@ jobs:
 
     name: ${{ matrix.config.name }}
     runs-on: ${{ matrix.config.os }}
+
     steps:
-     - name: Checkout
-     uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Download PersistenceAPI
         run: |
@@ -67,8 +68,6 @@ jobs:
           grep -rn 'm_unk78\|m_unk7c\|m_unk80\|m_unk11e8' build/geode-deps/sabe.persistenceapi || echo 'NO m_unk78/7c/80/11e8 in PA headers'
           echo "=== geode.json ==="
           cat build/geode-deps/sabe.persistenceapi/geode.json || true
-          echo "=== CheckpointObject in bindings ==="
-          grep -rn -A 40 'class CheckpointObject' build/bindings/Geode/binding/CheckpointObject.hpp || true
 
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
@@ -81,16 +80,17 @@ jobs:
           export-pdb: true
           target: ${{ matrix.config.target }}
           build-config: ${{ matrix.config.build-type || 'Release' }}
-       - name: Dump CheckpointObject bindings old vs new
-         if: always()
-         shell: bash
-         run: |
-           echo "=== OLD 2.2074 ==="
-           curl -fL -o gd2074.bro https://raw.githubusercontent.com/geode-sdk/bindings/main/bindings/2.2074/GeometryDash.bro || echo 'OLD DOWNLOAD FAILED'
-           grep -n -A 80 'class CheckpointObject' gd2074.bro || echo 'CheckpointObject not found in 2.2074'
-           echo "=== NEW 2.2091 ==="
-           curl -fL -o gd2091.bro https://raw.githubusercontent.com/geode-sdk/bindings/main/bindings/2.2091/GeometryDash.bro || echo 'NEW DOWNLOAD FAILED'
-           grep -n -A 80 'class CheckpointObject' gd2091.bro || echo 'CheckpointObject not found in 2.2091'
+
+      - name: Dump CheckpointObject bindings old vs new
+        if: always()
+        shell: bash
+        run: |
+          echo "=== OLD 2.2074 ==="
+          curl -fL -o gd2074.bro https://raw.githubusercontent.com/geode-sdk/bindings/main/bindings/2.2074/GeometryDash.bro || echo 'OLD DOWNLOAD FAILED'
+          grep -n -A 80 'class CheckpointObject' gd2074.bro || echo 'CheckpointObject not found in 2.2074'
+          echo "=== NEW 2.2091 ==="
+          curl -fL -o gd2091.bro https://raw.githubusercontent.com/geode-sdk/bindings/main/bindings/2.2091/GeometryDash.bro || echo 'NEW DOWNLOAD FAILED'
+          grep -n -A 80 'class CheckpointObject' gd2091.bro || echo 'CheckpointObject not found in 2.2091'
 
   package:
     name: Package builds
