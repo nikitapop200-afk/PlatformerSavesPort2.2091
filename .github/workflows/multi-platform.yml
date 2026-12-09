@@ -40,7 +40,7 @@ jobs:
       - name: Download PersistenceAPI
         run: |
           mkdir -p build/geode-deps
-          curl -L -o persistenceapi.geode https://github.com/0x5abe/PersistenceAPI/releases/latest/download/sabe.persistenceapi.geode
+          curl -L -o persistenceapi.geode https://github.com/0x5abe/PersistenceAPI/releases/download/v1.1.0/sabe.persistenceapi.geode
 
       - name: Extract in geode-deps
         shell: bash
