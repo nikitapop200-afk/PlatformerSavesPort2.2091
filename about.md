@@ -34,3 +34,4 @@ You can report a bug by [creating an issue](https://github.com/0x5abe/Platformer
 - Maromalo for testing and suggestions
 - Gtxripmxt for ios testing
 - Memtheturtle for mac testing
+- Nikita for porting to 2.2091
