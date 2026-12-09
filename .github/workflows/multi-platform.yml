@@ -82,6 +82,16 @@ jobs:
           export-pdb: true
           target: ${{ matrix.config.target }}
           build-config: ${{ matrix.config.build-type || 'Release' }}
+                - name: Dump CheckpointObject bindings old vs new
+        if: always()
+        shell: bash
+        run: |
+          echo "=== OLD 2.2074 ==="
+          curl -fL -o gd2074.bro https://raw.githubusercontent.com/geode-sdk/bindings/main/bindings/2.2074/GeometryDash.bro || echo 'OLD DOWNLOAD FAILED'
+          grep -n -A 80 'class CheckpointObject' gd2074.bro || echo 'CheckpointObject not found in 2.2074'
+          echo "=== NEW 2.2091 ==="
+          curl -fL -o gd2091.bro https://raw.githubusercontent.com/geode-sdk/bindings/main/bindings/2.2091/GeometryDash.bro || echo 'NEW DOWNLOAD FAILED'
+          grep -n -A 80 'class CheckpointObject' gd2091.bro || echo 'CheckpointObject not found in 2.2091'
 
   package:
     name: Package builds
