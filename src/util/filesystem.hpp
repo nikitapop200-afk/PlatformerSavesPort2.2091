@@ -15,7 +15,7 @@ namespace util::filesystem {
 
     inline std::string getSaveFilePath(GJGameLevel* i_level, int i_slot, bool i_checkExists = false) {
         
-        std::string l_filePath = geode::Mod::get()->getSaveDir();
+        std::string l_filePath = geode::Mod::get()->getSaveDir().string();
         std::string l_cleanLevelName = i_level->m_levelName;
         l_cleanLevelName.erase(std::remove(l_cleanLevelName.begin(), l_cleanLevelName.end(), '.'), l_cleanLevelName.end());
         l_cleanLevelName.erase(std::remove(l_cleanLevelName.begin(), l_cleanLevelName.end(), '/'), l_cleanLevelName.end());
