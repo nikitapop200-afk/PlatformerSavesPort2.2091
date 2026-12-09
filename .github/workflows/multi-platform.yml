@@ -38,11 +38,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download PersistenceAPI
-        run: |
-          mkdir -p build/geode-deps
-          curl -fL -o persistenceapi.geode https://github.com/0x5abe/PersistenceAPI/releases/download/v1.1.0/sabe.persistenceapi.geode
-          ls -la persistenceapi.geode
+         - name: Download PersistenceAPI
+           run: |
+             mkdir -p build/geode-deps
+             curl -fL -o persistenceapi.geode https://github.com/0x5abe/PersistenceAPI/releases/download/v1.2.0/sabe.persistenceapi.geode
+             ls -la persistenceapi.geode
 
       - name: Extract in geode-deps
         shell: bash
