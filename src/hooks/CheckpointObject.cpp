@@ -177,13 +177,13 @@ void PSCheckpointObject::clean() {
     reinterpret_cast<PAEffectManagerState*>(&m_effectManagerState)->clean();
 
     m_vectorSavedObjectStateRef.clear();
-    gd::vector<SavedObjectStateRef>().swap(m_vectorSavedObjectStateRef);
+    std::vector<SavedObjectStateRef>().swap(m_vectorSavedObjectStateRef);
 
     m_vectorActiveSaveObjectState.clear();
-    gd::vector<SavedActiveObjectState>().swap(m_vectorActiveSaveObjectState);
+    std::vector<SavedActiveObjectState>().swap(m_vectorActiveSaveObjectState);
 
     m_vectorSpecialSaveObjectState.clear();
-    gd::vector<SavedSpecialObjectState>().swap(m_vectorSpecialSaveObjectState);
+    std::vector<SavedSpecialObjectState>().swap(m_vectorSpecialSaveObjectState);
 }
 
 #if defined(PS_DEBUG) && defined(PS_DESCRIBE)
