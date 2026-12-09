@@ -9,7 +9,7 @@
 	"version": "v1.1.2",
 	"id": "sabe.platformersaves",
 	"name": "PlatformerSaves",
-	"developer": "Sabe", "Nikita",
+	"developer": "Sabe",
 	"description": "Save and load your progress in platformer levels!",
 	"repository": "https://github.com/0x5abe/PlatformerSaves",
 	"resources": {
