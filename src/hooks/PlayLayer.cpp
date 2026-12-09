@@ -57,8 +57,8 @@ bool PSPlayLayer::init(GJGameLevel* i_level, bool i_useReplay, bool i_dontCreate
         m_loadingProgress = 1.0f;
     }
     m_fields->m_normalModeCheckpoints = cocos2d::CCArray::create();
-
-    if (!PlayLayer::init(i_level, i_useReplay, i_dontCreateObjects)) return false;
+    
+    if (!PlayLayer::init(i_level, i_useReplay)) return false;
 
     // for processing objects asynchronously every time
     if (m_fields->m_signalForAsyncLoad) {
