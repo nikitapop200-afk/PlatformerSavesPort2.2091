@@ -49,12 +49,13 @@ jobs:
           7z x 'persistenceapi.geode' -o./build/geode-deps/sabe.persistenceapi
           echo '{ "required": true }' > build/geode-deps/sabe.persistenceapi/geode-dep-options.json
    
-      - name: Patch PersistenceAPI headers for Geode v6
+       - name: Patch PersistenceAPI headers for Geode v6
         shell: bash
         run: |
           find build/geode-deps/sabe.persistenceapi/include -type f \( -name '*.hpp' -o -name '*.h' \) \
             -exec sed -i 's/\bgd::/std::/g' {} +
-            - name: Inspect PersistenceAPI headers
+
+      - name: Inspect PersistenceAPI headers
         shell: bash
         run: |
           echo "=== all files ==="
