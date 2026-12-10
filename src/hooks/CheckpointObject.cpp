@@ -156,7 +156,7 @@ inline void operator<<(Stream& o_stream, PSCheckpointObject& i_value) {
         static_cast<PACCArray*>(i_value.m_gradientTriggerObjectArray)->save<GradientTriggerObject>(o_stream);
         ARR_SEPARATOR_O
     }
-    o_stream << i_value.m_fields->m_unk11e;
+    o_stream << i_value.m_fields->m_unk11e8;
     UMAP_SEPARATOR_O
     o_stream << i_value.m_sequenceTriggerStateUnorderedMap;
     UMAP_SEPARATOR_O
